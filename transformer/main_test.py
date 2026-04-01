@@ -107,7 +107,7 @@ def run_testing_pipeline(dataset_name, action, test_file_path, input_dim=2):
 
     # --- 1. 定位训练好的模型权重 ---
     # 路径要和你 main_training.py 中保存的一致
-    model_load_path = f"transformer/saved_models/transformer_{dataset_name}_{action}.pth"
+    model_load_path = f"transformer/saved_models/transformer_{dataset_name}__{action}.pth"
     
     if not os.path.exists(model_load_path):
         print(f"\n[!] 🚨 找不到训练好的模型！路径: {model_load_path}")
@@ -147,7 +147,7 @@ def run_testing_pipeline(dataset_name, action, test_file_path, input_dim=2):
 
     # 构建 Pandas 数据表
     df_results = pd.DataFrame({
-        "Ground_Truth": y_true_np,
+        "Truth": y_true_np,
         "Predicted": y_pred_np,
         "Absolute_Error": abs_error_np
     })

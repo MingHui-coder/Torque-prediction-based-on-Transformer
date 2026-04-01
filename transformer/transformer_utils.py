@@ -2,6 +2,8 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 import math
+import time  # 新增：用于计算耗时
+from tqdm import tqdm  # 新增：用于显示精美的进度条
 from torch.utils.data import DataLoader, TensorDataset
 
 # ==========================================
@@ -61,7 +63,7 @@ class TimeSeriesPredictor:
         self.optimizer = optim.Adam(self.model.parameters(), lr=lr)
         print(f"[*] 模型已初始化，运行设备: {self.device}")
 
-    def fit(self, X_train, y_train, batch_size=32, epochs=50, log_interval=10):
+    def fit(self, X_train, y_train, batch_size=512, epochs=50, log_interval=10):#batch size调大了
         """
         训练接口：直接传入张量数据即可启动训练
         """
@@ -71,8 +73,15 @@ class TimeSeriesPredictor:
 
         self.model.train()
         print("[*] 开始训练网络...")
+
+        # 记录训练开始时间
+        start_time = time.time()
         
-        for epoch in range(epochs):
+        # 使用 tqdm 包装 epochs 循环
+        # desc 设置进度条前缀名字，unit 设置进度条单位
+        epoch_pbar = tqdm(range(epochs), desc="Training", unit="epoch")
+        
+        for epoch in epoch_pbar:
             total_loss = 0.0
             for batch_X, batch_y in dataloader:
                 self.optimizer.zero_grad()
@@ -81,10 +90,18 @@ class TimeSeriesPredictor:
                 loss.backward()
                 self.optimizer.step()
                 total_loss += loss.item()
-            
+
+            avg_loss = total_loss / len(dataloader)
+            # 实时将当前 Epoch 的 Loss 更新到进度条的尾部！
+            epoch_pbar.set_postfix({'MSE Loss': f'{avg_loss:.4f}'})
+
             if (epoch + 1) % log_interval == 0:
-                avg_loss = total_loss / len(dataloader)
-                print(f"    Epoch [{epoch+1:03d}/{epochs:03d}] | 均方误差 (MSE): {avg_loss:.4f}")
+                tqdm.write(f"    Epoch [{epoch+1:03d}/{epochs:03d}] | 均方误差 (MSE): {avg_loss:.4f}")
+
+        # 计算并打印总耗时
+        end_time = time.time()
+        elapsed_time = end_time - start_time
+        print(f"[*] 🎉 训练圆满完成！总耗时: {elapsed_time:.2f} 秒\n")
 
     def predict(self, X_test):
         """

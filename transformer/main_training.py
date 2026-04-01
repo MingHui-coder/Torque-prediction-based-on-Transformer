@@ -14,7 +14,7 @@ def interactive_selection():
     """
     print("="*50)
     print("🚀 欢迎使用 Transformer 模型训练流水线")
-    print("="*50)#测试
+    print("="*50)
 
     # 选择数据集
     while True:
@@ -57,7 +57,7 @@ def interactive_selection():
 # ==========================================
 # 2. 核心训练模块
 # ==========================================
-def run_training_pipeline(dataset_name, action, input_dim=2, seq_len=20, batch_size=32, epochs=50, lr=0.001):
+def run_training_pipeline(dataset_name, action, input_dim=2, seq_len=20, batch_size=1024, epochs=50, lr=0.001):
     """
     全自动训练流水线：自动拼接路径 -> 寻址加载 -> 训练 -> 保存
     """
