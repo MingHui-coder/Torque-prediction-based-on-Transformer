@@ -1,4 +1,13 @@
-# 文件名: check_tensor.py
+"""
+check_tensor.py
+
+描述:   加载 .pt 张量文件，提供交互式界面按样本逐个查看输入特征 (thigh, shank)
+       和回归目标 (knee_moment)，用于数据校验和可视化检查。
+作者:   Minghui Zhang
+创建:   2025-03
+最后修改: 2026-04-25
+"""
+
 import torch
 import sys
 

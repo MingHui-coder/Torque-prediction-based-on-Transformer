@@ -1,4 +1,13 @@
-# 文件名: data_processor.py
+"""
+data_utils.py
+
+描述:   数据预处理工具集。读取 CSV 文件，通过滑动窗口提取 thigh/shank 特征和
+       knee_moment 标签，生成并保存训练/测试 PyTorch 张量。
+作者:   Minghui Zhang
+创建:   2025-03
+最后修改: 2026-04-25
+"""
+
 import pandas as pd
 import numpy as np
 import torch

@@ -1,4 +1,13 @@
-# 文件名: main_training.py
+"""
+main_training.py
+
+描述:   交互式 Transformer 模型训练流水线。用户选择数据集和动作后，加载预处理
+       张量，调用 TimeSeriesPredictor.fit() 训练模型，并将权重保存至磁盘。
+作者:   Minghui Zhang
+创建:   2025-03
+最后修改: 2026-04-25
+"""
+
 import torch
 import os
 import sys

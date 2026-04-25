@@ -1,6 +1,13 @@
-# 文件名: generate_test.py
+"""
+generate_test.py
 
-# 从你的工具库文件中导入生成测试集的函数
+描述:   测试集生成存根脚本，调用 data_utils.generate_test_tensor() 为指定数据集
+       和动作生成测试集张量并保存至 tensor_input/。
+作者:   Minghui Zhang
+创建:   2025-03
+最后修改: 2026-04-25
+"""
+
 from data_utils import generate_test_tensor
 
 if __name__ == "__main__":

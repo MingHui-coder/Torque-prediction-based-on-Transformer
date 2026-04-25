@@ -1,4 +1,13 @@
-# 文件名: main_test.py
+"""
+main_test.py
+
+描述:   交互式 Transformer 模型测试与推理流水线。加载已保存的 .pth 权重，
+       对测试数据进行预测，计算 MSE，并导出真实值、预测值、绝对误差至 CSV。
+作者:   Minghui Zhang
+创建:   2025-03
+最后修改: 2026-04-25
+"""
+
 import torch
 import os
 import sys

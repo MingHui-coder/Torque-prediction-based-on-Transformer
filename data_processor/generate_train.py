@@ -1,6 +1,13 @@
-# 文件名: generate_train.py
+"""
+generate_train.py
 
-# 从你的工具库文件中导入生成训练集的函数
+描述:   训练集生成存根脚本，调用 data_utils.generate_training_tensor() 为指定数据集
+       和动作生成训练集张量并保存至 tensor_input/。
+作者:   Minghui Zhang
+创建:   2025-03
+最后修改: 2026-04-25
+"""
+
 from data_utils import generate_training_tensor
 
 if __name__ == "__main__":

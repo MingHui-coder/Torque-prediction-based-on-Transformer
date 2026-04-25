@@ -1,3 +1,13 @@
+"""
+transformer_utils.py
+
+描述:   定义 Transformer 回归模型 (TransformerRegressor) 及高级训练/预测接口
+       (TimeSeriesPredictor)，提供 fit() 训练循环与 predict() 推理方法。
+作者:   Minghui Zhang
+创建:   2025-03
+最后修改: 2026-04-25
+"""
+
 import torch
 import torch.nn as nn
 import torch.optim as optim
